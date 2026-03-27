@@ -4,7 +4,7 @@
 1) Open https://dash.cloudflare.com/ -> Build -> Worker & Pages -> Create application 
 2) I am deploy Hello World, in next step you need to select an address like tg.your-name.workers.dev and deploy it
 3) Press button "Edit code"
-5) add code
+4) add code
 ```
 export default {
   async fetch(request, env, ctx) {
@@ -60,3 +60,18 @@ export default {
 };
 ```
 
+Where YOUR_TOKEN is your token from @BotFather in Telegram
+
+Open in browser link https://api.telegram.org/bot{YOUR_TOKEN}/setWebhook?url=https://tg.your-name.workers.dev to set Webhook
+
+Save and deploy it
+
+5) in Nightscout code you must edit file lib/plugins/maker.js in line 109 to
+```
+   var url = 'https://tg.your-name.workers.dev/trigger/' + eventName + '/with/key/' + key + maker.valuesToQuery(event);
+```
+
+6) Send your bot message /start and you will receive message like
+   Your Maker key MAKER_KEY=1234567890123tg
+8) Edit Nigthscout ENV - https://github.com/nightscout/cgm-remote-monitor?tab=readme-ov-file#ifttt-maker
+  MAKER_KEY=1234567890123tg
